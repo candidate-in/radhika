@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Congratulations</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: black;
+        color: white;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    h1 {
+        font-size: 3.2rem;
+        text-align: center;
+        animation: glow 1.5s infinite ease-in-out;
+    }
+
+    @keyframes glow {
+        0% { text-shadow: 0 0 10px #ff99ff; }
+        50% { text-shadow: 0 0 25px #ff66ff, 0 0 40px #ff33cc; }
+        100% { text-shadow: 0 0 10px #ff99ff; }
+    }
+
+    .stars {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        top: 0;
+        left: 0;
+    }
+
+    .star {
+        position: absolute;
+        top: -10px;
+        font-size: 24px;
+        animation: fall linear infinite;
+        color: #ff99ff;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    h2 {
+        margin-top: 50px;
+        font-size: 1.6rem;
+        text-align: center;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="stars" id="starContainer"></div>
+
+<h1>🎉 CONGRATULATIONS 🎉</h1>
+<h2>Please message me 😣😣<br>pllllllllllllllllllleeeeeeeeeeeeeeeeeaaaaaaase</h2>
+
+<script>
+function createStar() {
+    const star = document.createElement('div');
+    star.innerHTML = '✨';
+    star.classList.add('star');
+    star.style.left = Math.random() * 100 + 'vw';
+    star.style.animationDuration = (2 + Math.random() * 3) + 's';
+    document.getElementById('starContainer').appendChild(star);
+
+    setTimeout(() => {
+        star.remove();
+    }, 5000);
+}
+
+setInterval(createStar, 200);
+</script>
+
+</body>
+</html>

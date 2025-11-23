@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Question</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(120deg, #a18cd1, #fbc2eb);
+        font-family: 'Poppins', sans-serif;
+        color: white;
+    }
+
+    h1 {
+        font-size: 2.6rem;
+        text-align: center;
+        margin-bottom: 40px;
+        animation: glow 1.8s infinite ease-in-out;
+    }
+
+    @keyframes glow {
+        0% { text-shadow: 0 0 10px #ffffff; }
+        50% { text-shadow: 0 0 30px #faf0ff, 0 0 40px #ffb3ff; }
+        100% { text-shadow: 0 0 10px #ffffff; }
+    }
+
+    .options {
+        display: flex;
+        gap: 25px;
+    }
+
+    .option {
+        display: flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 10px 20px;
+        border-radius: 12px;
+        font-size: 1.3rem;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .option:hover {
+        transform: scale(1.05);
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+    input[type="checkbox"] {
+        width: 22px;
+        height: 22px;
+        margin-right: 15px;
+        cursor: pointer;
+    }
+
+    button {
+        margin-top: 45px;
+        padding: 12px 30px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        background: #ffffff;
+        color: #9933ff;
+        transition: 0.3s;
+        font-weight: bold;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+        background: #ffe6ff;
+    }
+
+</style>
+</head>
+<body>
+
+<h1>Will you be my friend again? 🤝💞</h1>
+
+<div class="options">
+    <label class="option">
+      <input type="checkbox" class="chk">
+      YES 😄💖
+    </label>
+
+    <label class="option">
+      <input type="checkbox" class="chk">
+      YES 😄💖
+    </label>
+</div>
+
+<button onclick="checkNext()">Next ➜</button>
+
+<script>
+function checkNext() {
+    let boxes = document.querySelectorAll('.chk');
+    let selected = false;
+    boxes.forEach(b => { if(b.checked) selected = true; });
+
+    if(selected) {
+        window.location.href = 'page3.html';
+    } else {
+        alert('Please choose 😅');
+    }
+}
+</script>
+
+</body>
+</html>
